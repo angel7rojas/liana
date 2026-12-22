@@ -33,8 +33,45 @@ sed -i \
   -e 's|Color button = Color(0xFF2C8CFF)|Color button = Color(0xFF5B7030)|' \
   "$UI"
 
-# 3. Comprobación: si upstream cambió algo, que falle en vez de compilar a medias
+# 3. Íconos de Liana (los genera liana/marca/icon.svg)
+M=liana/marca
+cp "$M/icon.ico"  res/icon.ico
+cp "$M/icon.ico"  flutter/windows/runner/resources/app_icon.ico
+cp "$M/tray.ico"  res/tray-icon.ico
+cp "$M/256.png"   res/icon.png
+cp "$M/32.png"    res/32x32.png
+cp "$M/64.png"    res/64x64.png
+cp "$M/128.png"   res/128x128.png
+cp "$M/256.png"   res/128x128@2x.png
+cp "$M/1024.png"  res/mac-icon.png
+cp "$M/icon.svg"  flutter/assets/icon.svg
+cp "$M/icon.svg"  res/icon.svg 2>/dev/null || true
+
+HOME_PAGE=flutter/lib/desktop/pages/desktop_home_page.dart
+CONN_PAGE=flutter/lib/desktop/pages/connection_page.dart
+
+# 4. Cartel de "Instalar": de rosa a verde musgo
+sed -i \
+  -e 's|Color.fromARGB(255, 226, 66, 188),|Color.fromARGB(255, 79, 97, 40),|' \
+  -e 's|Color.fromARGB(255, 244, 114, 124),|Color.fromARGB(255, 120, 142, 70),|' \
+  "$HOME_PAGE"
+
+# 5. Sin el link "configure su propio servidor": Liana ya trae el suyo
+sed -i 's|_svcIsUsingPublicServer.value),|false),|' "$CONN_PAGE"
+
+# 6. Tema claro (blanco) por defecto; "seguir al sistema" sigue disponible
+sed -i \
+  -e "s|get defaultOptionTheme => isCustomClient ? 'system' : '';|get defaultOptionTheme => 'system';|" \
+  -e 's|    return themeModeFromString(bind.mainGetLocalOption(key: kCommConfKeyTheme));|    final v = bind.mainGetLocalOption(key: kCommConfKeyTheme);\n    return v.isEmpty ? ThemeMode.light : themeModeFromString(v);|' \
+  "$UI"
+
+# 7. Comprobación: si upstream cambió algo, que falle en vez de compilar a medias
 fail=0
+grep -q 'Color.fromARGB(255, 79, 97, 40)' "$HOME_PAGE"        || { echo "No se cambió el cartel de instalar"; fail=1; }
+grep -q '_svcIsUsingPublicServer.value),' "$CONN_PAGE"       && { echo "No se ocultó el link del servidor"; fail=1; }
+grep -q "get defaultOptionTheme => 'system';" "$UI"          || { echo "No se cambió el tema por defecto (1)"; fail=1; }
+grep -q 'v.isEmpty ? ThemeMode.light' "$UI"                  || { echo "No se cambió el tema por defecto (2)"; fail=1; }
+cmp -s "$M/icon.ico" res/icon.ico                            || { echo "No se copió el ícono"; fail=1; }
 grep -q 'RwLock::new("Liana".to_owned())' "$CFG"            || { echo "No se cambió APP_NAME"; fail=1; }
 grep -q "RENDEZVOUS_SERVERS: &\[&str\] = &\[\"$HOST\"\]" "$CFG" || { echo "No se cambió el servidor"; fail=1; }
 grep -qF "RS_PUB_KEY: &str = \"$KEY\"" "$CFG"                || { echo "No se cambió la clave"; fail=1; }

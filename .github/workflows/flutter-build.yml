@@ -677,6 +677,14 @@ jobs:
           path: ./SignOutput/rustdesk-${{ env.VERSION }}-${{ matrix.job.arch }}.msi
           if-no-files-found: error
 
+      - name: Renombrar instalador a Liana
+        if: env.UPLOAD_ARTIFACT == 'true' && env.SIGN_BASE_URL == '-2'
+        shell: bash
+        run: |
+          cd SignOutput
+          for f in rustdesk-*; do mv "$f" "liana-${f#rustdesk-}"; done
+          ls
+
       - name: Subir instalador Liana (sin firmar)
         if: env.UPLOAD_ARTIFACT == 'true' && env.SIGN_BASE_URL == '-2'
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1

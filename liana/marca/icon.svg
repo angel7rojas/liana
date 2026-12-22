@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <rect width="256" height="256" rx="56" fill="#4F6128"/>
+  <!-- tallo de la liana -->
+  <path d="M84 206 C 84 150, 98 108, 134 78" fill="none" stroke="#FFFFFF" stroke-width="18" stroke-linecap="round"/>
+  <!-- hoja superior -->
+  <path d="M134 78 C 132 46, 158 28, 196 28 C 194 62, 170 82, 134 78 Z" fill="#FFFFFF"/>
+  <!-- hoja media -->
+  <path d="M100 128 C 70 120, 52 96, 56 70 C 86 70, 106 92, 100 128 Z" fill="#FFFFFF"/>
+  <!-- hoja baja, verde claro -->
+  <path d="M88 170 C 112 150, 146 152, 166 170 C 146 190, 112 190, 88 170 Z" fill="#C9D6A3"/>
+</svg>
