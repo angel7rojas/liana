@@ -73,7 +73,8 @@ env:
   MACOS_P12_BASE64: "${{ secrets.MACOS_P12_BASE64 }}"
   UPLOAD_ARTIFACT: "${{ inputs.upload-artifact }}"
   PUBLISH_UPDATE_METADATA: "${{ inputs.publish-update-metadata }}"
-  SIGN_BASE_URL: "${{ secrets.SIGN_BASE_URL }}"
+  # Liana: sin certificado propio todavía, se saltea la firma (-2)
+  SIGN_BASE_URL: "${{ secrets.SIGN_BASE_URL || '-2' }}"
 
 # Builds that publish (upload-artifact: nightly and tags) neither restore nor save a cache: the
 # vcpkg binary, run-vcpkg, run-on-arch image and bridge caches are skipped there, and so is exporting
@@ -674,6 +675,14 @@ jobs:
         with:
           name: windows-flutter-${{ matrix.job.arch }}-msi
           path: ./SignOutput/rustdesk-${{ env.VERSION }}-${{ matrix.job.arch }}.msi
+          if-no-files-found: error
+
+      - name: Subir instalador Liana (sin firmar)
+        if: env.UPLOAD_ARTIFACT == 'true' && env.SIGN_BASE_URL == '-2'
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: liana-windows-${{ matrix.job.arch }}
+          path: ./SignOutput/
           if-no-files-found: error
 
       - name: Publish Release
