@@ -2150,6 +2150,10 @@ jobs:
           persist-credentials: false
           submodules: recursive
 
+      - name: Aplicar marca Liana
+        shell: bash
+        run: bash liana/aplicar-marca.sh "red.lianaremote.net" "k5NCgIHdZ2Vyp8sCBNMM2dGBdMXHDuMOE1sCdL7x80w="
+
       - name: Set Swap Space
         uses: pierotofy/set-swap-space@49819abfb41bd9b44fb781159c033dba90353a7c # v1.0
         with:
@@ -2610,6 +2614,10 @@ jobs:
         with:
           persist-credentials: false
           submodules: recursive
+
+      - name: Aplicar marca Liana
+        shell: bash
+        run: bash liana/aplicar-marca.sh "red.lianaremote.net" "k5NCgIHdZ2Vyp8sCBNMM2dGBdMXHDuMOE1sCdL7x80w="
 
       - name: Install Rust toolchain
         uses: dtolnay/rust-toolchain@e97e2d8cc328f1b50210efc529dca0028893a2d9 # v1

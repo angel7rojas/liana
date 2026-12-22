@@ -45,7 +45,7 @@ cp "$M/128.png"   res/128x128.png
 cp "$M/256.png"   res/128x128@2x.png
 cp "$M/1024.png"  res/mac-icon.png
 cp "$M/icon.svg"  flutter/assets/icon.svg
-cp "$M/icon.svg"  res/icon.svg 2>/dev/null || true
+cp "$M/icon.svg"  res/scalable.svg
 
 HOME_PAGE=flutter/lib/desktop/pages/desktop_home_page.dart
 CONN_PAGE=flutter/lib/desktop/pages/connection_page.dart
